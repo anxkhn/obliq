@@ -24,6 +24,11 @@ Start, and Cloudflare Workers.
 
 No accounts, no uploads, no backend processing.
 
+## Live
+
+- Workers (recommended): https://obliq.anaskhaaan-28.workers.dev
+- Pages: https://obliq-5ii.pages.dev
+
 ## Getting started
 
 ```sh
@@ -36,9 +41,28 @@ Then open http://localhost:3000.
 ## Build and deploy
 
 ```sh
-npm run build      # emits dist/client and dist/server
-npm run deploy     # publishes to Cloudflare Workers
+npm run build          # emits dist/client and dist/server
+npm run deploy         # publishes to Cloudflare Workers
 ```
+
+The primary target is Cloudflare Workers with static assets, which is what
+`wrangler.jsonc` configures.
+
+A Cloudflare Pages deployment is also supported:
+
+```sh
+npm run deploy:pages
+```
+
+Pages has no notion of wrangler's assets config, so `scripts/build-pages.mjs`
+repackages the build into Pages [advanced mode](https://developers.cloudflare.com/pages/functions/advanced-mode/):
+static files at the root, and the SSR Worker under `_worker.js/` behind a shim
+that hands asset paths back to `env.ASSETS`. The Pages project needs the
+`nodejs_compat` flag, which is set at project creation.
+
+Note that `wrangler pages dev` cannot run this bundle locally: it injects a
+`wrangler:modules-watch` import that the `_worker.js` directory format rejects.
+Use `npm run dev` for local work.
 
 ## Notes on assets
 

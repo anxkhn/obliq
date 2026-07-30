@@ -8,9 +8,11 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build",
+    "build:pages": "vite build && node scripts/build-pages.mjs",
     "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
     "deploy": "vite build && wrangler deploy",
-    "typecheck": "tsc --noEmit"
+    "deploy:pages": "npm run build:pages && wrangler pages deploy dist/pages --project-name obliq --branch main --commit-dirty=true"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.170.18",
